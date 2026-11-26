@@ -2830,7 +2830,7 @@ footer {
       <div class="rc-title">Mother India — A Sacred Yatra</div>
       <div class="rc-location">Rajasthan &nbsp;·&nbsp; Tamil Nadu &nbsp;·&nbsp; Goa</div>
       <div class="rc-desc">Eleven days across Rajasthan, Tamil Nadu, and Goa. Ashtanga at dawn, the sacred walk around Arunachala, the all-night vigil of Maha Shivaratri, fire offering, and finally the ocean. A pilgrimage that will mark you forever.</div>
-      <div class="rc-price">€3,000 per person · accommodation &amp; meals included</div>
+      <div class="rc-price" data-regular="€3,200 per person · accommodation &amp; meals included">Early bird €3,000 until 15 Jan · then €3,200 · accommodation &amp; meals included</div>
       <span class="rc-cta">View retreat →</span>
     </a>
 
@@ -3539,5 +3539,17 @@ Julia`;
 })();
 </script>
 
+<script>
+/* Early-bird pricing: shows the early-bird price until the end of 15 Jan 2027, then switches to the regular price automatically. */
+(function () {
+  try {
+    if (new Date() >= new Date(2027, 0, 16)) {
+      document.querySelectorAll('[data-regular]').forEach(function (el) {
+        el.innerHTML = el.getAttribute('data-regular');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

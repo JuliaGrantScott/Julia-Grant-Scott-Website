@@ -1066,6 +1066,9 @@ h1.hero-title em { font-style: italic; font-weight: 300; color: var(--sindoor); 
     <div class="hero-meta hero-load d4">
       <span>~ 1–11 March 2027</span>
     </div>
+    <div class="hero-meta hero-load d4" style="margin-top: 0.9rem;" data-regular="&euro;3,200 per person">
+      <span>Early bird &euro;3,000 &middot; until 15 January<br>Regular price &euro;3,200 after</span>
+    </div>
     <div class="hero-dots hero-load d5" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
@@ -1128,7 +1131,7 @@ h1.hero-title em { font-style: italic; font-weight: 300; color: var(--sindoor); 
       </div>
       <div class="kd-cell">
         <div class="kd-label">Investment</div>
-        <div class="kd-value">&euro;3,200<em>per person · accommodation &amp; meals included</em></div>
+        <div class="kd-value" data-regular="&euro;3,200<em>per person · accommodation &amp; meals included</em>">&euro;3,000<em>Early bird · until 15 January 2027<br>then &euro;3,200 · per person · accommodation &amp; meals included</em></div>
       </div>
     </div>
   </div>
@@ -1398,7 +1401,7 @@ h1.hero-title em { font-style: italic; font-weight: 300; color: var(--sindoor); 
     </div>
     <div class="log-cell reveal delay-2">
       <div class="log-label">Investment</div>
-      <div class="log-value">&euro;3,200<em>per person &middot; accommodation &amp; meals included</em></div>
+      <div class="log-value" data-regular="&euro;3,200<em>per person &middot; accommodation &amp; meals included</em>">&euro;3,000<em>Early bird &middot; until 15 January 2027<br>then &euro;3,200 &middot; accommodation &amp; meals included</em></div>
     </div>
   </div>
 </section>
@@ -1674,7 +1677,7 @@ h1.hero-title em { font-style: italic; font-weight: 300; color: var(--sindoor); 
       <a class="cta-button" href="https://buy.stripe.com/9B6aEXgTHgBseFccFyfjG0c" id="bookButton" target="_blank" rel="noopener noreferrer">&#x950; Join the Yatra</a>
     </div>
     <div class="reveal delay-5">
-      <div class="cta-foot"><span class="moon">&#x950;</span> &nbsp; &euro;1,500 deposit &middot; &euro;3,200 total &middot; Secure Stripe checkout</div>
+      <div class="cta-foot"><span class="moon">&#x950;</span> &nbsp; &euro;1,500 deposit &middot; <span data-regular="&euro;3,200 total">Early bird &euro;3,000 until 15 Jan &middot; then &euro;3,200</span> &middot; Secure Stripe checkout</div>
     </div>
   </div>
 </section>
@@ -1717,5 +1720,17 @@ document.getElementById('bookButton').addEventListener('click', (e) => {
   </div>
 </footer>
 
+<script>
+/* Early-bird pricing: shows the early-bird price until the end of 15 Jan 2027, then switches to the regular price automatically. */
+(function () {
+  try {
+    if (new Date() >= new Date(2027, 0, 16)) {
+      document.querySelectorAll('[data-regular]').forEach(function (el) {
+        el.innerHTML = el.getAttribute('data-regular');
+      });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
